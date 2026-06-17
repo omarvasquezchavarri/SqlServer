@@ -1,0 +1,6 @@
+#contruir el contenedor
+
+docker compose up -d --build
+
+#abrir consola SQL SERVER
+docker exec -it mi-contenedor-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Password_Seguro_123" -C

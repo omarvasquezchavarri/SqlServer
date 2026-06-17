@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  sql_server:
+    build: .
+    container_name: mi-contenedor-sqlserver
+    restart: always
+    environment:
+      ACCEPT_EULA: "Y" # Obligatorio: Aceptar la licencia de Microsoft
+      MSSQL_SA_PASSWORD: "Password_Seguro_123" # Requisito: Debe ser compleja (Mayús, minús, núm, símbolo)
+    ports:
+      - "1433:1433"
+    volumes:
+      # Volumen persistente para que tus bases de datos no se borren
+      - datos_sqlserver:/var/opt/mssql
+
+volumes:
+  datos_sqlserver:
